@@ -62,15 +62,27 @@ namespace GezegenPostacilari.Terrains
 
                 if (!sonrakiZemin.KaymaYuzeyiMi)
                 {
+                    if (sonrakiZemin.KaymaBitisYuzeyiMi &&
+                        sonrakiZemin.GecilebilirMi(robot.Govde))
+                    {
+                        kaymaSonu = new Konum(sonrakiX, sonrakiY);
+                    }
                     break;
                 }
 
                 kaymaSonu = new Konum(sonrakiX, sonrakiY);
             }
 
-            return robot.HareketEt(
+            Zemin bitisZemini = simulasyon.Harita.ZeminGetir(kaymaSonu.X, kaymaSonu.Y);
+            bool hareketGerceklesti = robot.HareketEt(
                 kaymaSonu,
-                EnerjiMaliyetleri.BuzKayma);
+                checked(EnerjiMaliyetleri.BuzKayma + bitisZemini.OzelHareketEkMaliyeti));
+            if (!hareketGerceklesti)
+            {
+                return false;
+            }
+            bitisZemini.VarisSonrasiUygula(robot);
+            return robot.Durum == RobotDurumu.AKTIF;
         }
     }
 }

@@ -23,6 +23,7 @@ namespace GezegenPostacilari.Dogrulama
             MaliyetTablosunuDogrula();
             YonleriDogrula();
             SinirDurumlariniDogrula();
+            BirlesikTeslimleriDogrula();
             DosyalariDogrula();
             ReferanslariDogrula();
             GorunumuDogrula();
@@ -30,6 +31,60 @@ namespace GezegenPostacilari.Dogrulama
             ProgramGirisiDogrula();
             Console.WriteLine($"SONUC: {basariliSayisi} başarılı, {basarisizSayisi} başarısız.");
             return basarisizSayisi == 0 ? 0 : 1;
+        }
+
+        private static void BirlesikTeslimleriDogrula()
+        {
+            foreach ((string govde, char zemin, int maliyet) in
+                new (string, char, int)[]
+                {
+                    ("SICRAYAN", 'K', 3), ("HIBRIT", 'K', 3),
+                    ("KIZAKLI", 'I', 2), ("HIBRIT", 'I', 2)
+                })
+            {
+                for (int enerji = 0; enerji <= 4; enerji++)
+                {
+                    bool yeterli = enerji >= maliyet;
+                    HareketTesti($"{govde}/{zemin} birleşik teslim enerji={enerji}",
+                        $".{zemin}H.", govde, enerji, 99,
+                        yeterli ? 2 : 0, yeterli ? enerji - maliyet : enerji,
+                        yeterli ? RobotDurumu.TESLIM : RobotDurumu.ENERJISIZ);
+                }
+                foreach ((Yon yon, int yatay, int dikey) in
+                    new (Yon, int, int)[] { (Yon.N, 0, -1), (Yon.E, 1, 0),
+                        (Yon.S, 0, 1), (Yon.W, -1, 0) })
+                {
+                    Test($"{govde}/{zemin}/{yon} tek adımda teslim", () =>
+                    {
+                        Harita harita = HaritaOlustur(7, 7);
+                        Robot robot = new Robot(1, GovdeFabrikasi.Olustur(govde),
+                            new Konum(3, 3), maliyet);
+                        while (robot.Yon != yon) { robot.SagaDon(); }
+                        harita.HucreAyarla(3 + yatay, 3 + dikey, zemin);
+                        int mesafe = zemin == 'I' ? 3 : 2;
+                        if (zemin == 'I')
+                        {
+                            harita.HucreAyarla(3 + 2 * yatay, 3 + 2 * dikey, 'I');
+                        }
+                        harita.HucreAyarla(3 + mesafe * yatay, 3 + mesafe * dikey, 'H');
+                        Simulasyon simulasyon = new Simulasyon(harita, new List<Robot> { robot });
+                        new IleriKomutu(1).Uygula(robot, simulasyon);
+                        RobotDogrula(robot, 3 + mesafe * yatay, 3 + mesafe * dikey,
+                            0, RobotDurumu.TESLIM);
+                        Esit(yon, robot.Yon, "Teslim yönü");
+                    });
+                }
+                Test($"{govde}/{zemin} dolu rampaya özel hareket yapamaz", () =>
+                {
+                    Simulasyon simulasyon = TekRobot($".{zemin}H", govde, 5);
+                    Robot engel = new Robot(2, new PaletliGovde(), new Konum(2, 0), 0);
+                    engel.EnerjiHarca(1);
+                    simulasyon.Robotlar.Add(engel);
+                    new IleriKomutu(1).Uygula(simulasyon.Robotlar[0], simulasyon);
+                    RobotDogrula(simulasyon.Robotlar[0], zemin == 'I' ? 1 : 0, 0,
+                        zemin == 'I' ? 4 : 5, RobotDurumu.AKTIF);
+                });
+            }
         }
 
         private static void MaliyetTablosunuDogrula()
@@ -132,7 +187,7 @@ namespace GezegenPostacilari.Dogrulama
             HareketTesti("Kayma enerji yoksa başlamaz", ".III", "KIZAKLI", 0, 1, 0, 0, RobotDurumu.ENERJISIZ);
             HareketTesti("Kayma engelde durur", ".IIX", "KIZAKLI", 10, 99, 2, 9, RobotDurumu.AKTIF);
             HareketTesti("Kayma gölde durur", ".II~", "KIZAKLI", 10, 99, 2, 9, RobotDurumu.AKTIF);
-            HareketTesti("Buzdan rampaya geçiş ayrıca ödenir", ".IIH", "KIZAKLI", 2, 2, 3, 0, RobotDurumu.TESLIM);
+            HareketTesti("Kayma ve teslim tek adımda iki enerji", ".IIH", "KIZAKLI", 2, 1, 3, 0, RobotDurumu.TESLIM);
             HareketTesti("Tozda savrulma kalan adımları iptal eder", ".T..", "HAVALI", 5, 99, 0, 4, RobotDurumu.AKTIF);
             HareketTesti("Toz savrulmasına enerji yetmez", ".T.", "HAVALI", 0, 1, 0, 0, RobotDurumu.ENERJISIZ);
             HareketTesti("Engel kontrolü enerji kontrolünden önce", ".X", "PALETLI", 0, 1, 0, 0, RobotDurumu.AKTIF);
@@ -141,8 +196,8 @@ namespace GezegenPostacilari.Dogrulama
             HareketTesti("Rampaya enerji yetmez", ".H", "PALETLI", 0, 1, 0, 0, RobotDurumu.ENERJISIZ);
             HareketTesti("Hibritin buza inişi ikinci hareket başlatmaz", ".KII.", "HIBRIT", 10, 1, 2, 8, RobotDurumu.AKTIF);
             HareketTesti("Sıçrama toza inişte toplam iki enerji harcar", ".KT", "SICRAYAN", 10, 1, 2, 8, RobotDurumu.AKTIF);
-            HareketTesti("Mevcut yorum: rampaya sıçrama iki enerjiyle teslim eder", ".KH", "SICRAYAN", 2, 1, 2, 0, RobotDurumu.TESLIM);
-            HareketTesti("Mevcut yorum: rampaya sıçramaya bir enerji yetmez", ".KH", "SICRAYAN", 1, 1, 0, 1, RobotDurumu.ENERJISIZ);
+            HareketTesti("Rampaya sıçramaya iki enerji yetmez", ".KH", "SICRAYAN", 2, 1, 0, 2, RobotDurumu.ENERJISIZ);
+            HareketTesti("Rampaya sıçramaya bir enerji yetmez", ".KH", "SICRAYAN", 1, 1, 0, 1, RobotDurumu.ENERJISIZ);
 
             foreach ((string harita, string govde, int engelX, int hedefX, int enerji) in
                 new (string, string, int, int, int)[]

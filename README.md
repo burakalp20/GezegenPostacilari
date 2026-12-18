@@ -5,7 +5,7 @@
 ![C#](https://img.shields.io/badge/C%23-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![Visual Studio](https://img.shields.io/badge/Visual_Studio-5C2D91?style=for-the-badge&logo=visualstudio&logoColor=white)
-![Status](https://img.shields.io/badge/Durum-Geliştiriliyor-orange?style=for-the-badge)
+![Status](https://img.shields.io/badge/Durum-188_test_geçti-green?style=for-the-badge)
 
 ## 📖 Proje Hakkında
 
@@ -139,7 +139,8 @@ ILERI 11
 - [x] Komut dosyasının okunması ve sırayla uygulanması
 - [x] Nihai simülasyon çıktılarının oluşturulması
 - [x] Özgün robot ve zemin türlerinin eklenmesi
-- [ ] Kapsamlı testler ve son düzenlemeler
+- [x] Kapsamlı testler ve son düzenlemeler
+- [x] Dört sayfalık rapor ve UML diyagramı
 
 
 
@@ -215,7 +216,7 @@ Başarılı çalıştırma 0, herhangi bir testin başarısız olması 1 çıkı
 
 İlk test koşusunda harita hücre satırlarının başında veya sonunda fazladan boşluk olduğunda geçersiz satırların kabul edildiği bulundu. HaritaOkuyucu artık hücre satırını kırpmadan genişlik ve sembol kontrolüne sokar. Başlıkların boşluk temizliği, boş satırların ve açıklamaların atlanması devam eder. Bu iki durum düzeltme sonrasında geçti.
 
-Yorum gerektiren birleşik kural: mevcut uygulama kayanın üzerinden doğrudan H rampasına sıçramayı toplam 2 enerjiyle teslim olarak ele alır. Şartnamedeki standart örnekler bu birleşik durumun maliyetini doğrulamaz. İlgili iki test mevcut yorumun değişmeden kaldığını kontrol eder; öğretim görevlisinin farklı açıklaması olursa kural ve beklentiler birlikte güncellenmelidir. Hibritin buza sıçrayarak inişi aynı adımda ikinci bir kayma başlatmaz; bu, özgün gövde için belirlenen kuraldır.
+Birleşik teslim kuralları öğretim elemanının forum açıklamalarına göre güncellenmiştir: kayadan rampaya sıçrama toplam 3, buzdan rampaya kayma toplam 2 enerji gerektirir. Hibritin buza sıçrayarak inişi aynı adımda ikinci bir kayma başlatmaz.
 
 Test projesi kendi örnek dosyalarını çıktı klasörüne alır. Geçici dosya testleri oluşturdukları dosyayı işlem sonunda siler. Ana projedeki Compile Remove ayarı test kaynaklarının ana uygulamaya derlenmesini engeller.
 
@@ -231,14 +232,48 @@ Programın çıktı kodlaması UTF-8 olarak belirlenmiştir. Bu, özellikle yön
 
 Kayıt düzenlemesi sonrasında 145 senaryo başarıyla doğrulanmıştır. Gün 9'daki 122 senaryoya, kayıt sistemini sınayan 20 test ve ana programı ayrı süreçte çalıştıran 3 test eklenmiştir. DenemeGovdesi ve DenemeZemini yalnızca test projesinde bulunur. Bu dosyalar yeni türün otomatik kaydını, dosyadan okunmasını, mevcut gövde/zeminlerle çalışmasını ve görünümde gösterilmesini doğrular. Ayrı süreç testleri resmi çıktının tam metnini, hibrit/bataklık kaydını, görünüm açıkken standart çıktının korunmasını ve geçersiz komutta simülasyonun başlamamasını kontrol eder.
 
-Rampaya doğrudan sıçramanın toplam maliyeti için proje klasöründeki belgelerde ek bir açıklama bulunmamıştır. Mevcut 2 enerji yorumu korunur; bu birleşimin resmi referansla uyumu henüz doğrulanmış değildir.
+Paylaşılan forum yanıtlarıyla önceki 2 enerjiyle sıçrayarak teslim yorumu kaldırılmıştır. Güncel kurallar aşağıda açıklanmıştır.
 
 ## Temiz derleme ve çalıştırma kontrolü
 
-Güncel test sonucu 148 başarılı, 0 başarısızdır. Büyük fakat dosya içeriğiyle tutarsız genişlik/yükseklik tanımları için üç kontrol daha eklenmiştir. HaritaOkuyucu önce hücre satırlarını, robot tanımlarını ve dosyanın sonunu doğrular; iki boyutlu harita dizisini bu kontrollerden sonra oluşturur. Böylece kısa bir hatalı dosyanın aşırı büyük boyut bildirerek gereksiz dizi tahsisi başlatması önlenir.
+Bu aşamada 148 test geçmiştir; forum düzeltmesiyle güncel toplam 188 olmuştur. Büyük fakat dosya içeriğiyle tutarsız genişlik/yükseklik tanımları için üç kontrol daha eklenmiştir. HaritaOkuyucu önce hücre satırlarını, robot tanımlarını ve dosyanın sonunu doğrular; iki boyutlu harita dizisini bu kontrollerden sonra oluşturur. Böylece kısa bir hatalı dosyanın aşırı büyük boyut bildirerek gereksiz dizi tahsisi başlatması önlenir.
 
 TestData klasöründeki bütün TXT örnekleri hem derleme hem yayın çıktısına kopyalanır. Hibrit ve bataklık örneği de dağıtım klasöründen çalıştırılabilir.
 
 Kaynak dosyalar eski bin/obj klasörleri olmadan ayrı bir klasöre kopyalanıp Release olarak derlenmiştir. Derleme 0 hata ve 0 uyarıyla tamamlanmış, 148 test bu kopyada da geçmiştir. Yayın çıktısından standart örnek 3 teslim/33 enerji, özgün örnek 5 teslim/46 enerji üretmiştir. --goster ile başlangıç ve komut sonrası haritalar kontrol edilmiştir. Bu yayın biçimi çalıştırılan bilgisayarda .NET 8 çalışma ortamı gerektirir.
 
-*UML ve IEEE teslim raporu sonraki aşamaya bırakılmıştır. Test sayısı bütün olası haritaların doğrulandığı anlamına gelmez.*
+## Forum açıklamalarına göre birleşik teslim
+
+Sıçrama + teslim tek adımda 3, kayma + teslim tek adımda 2 enerji gerektirir. Toplam enerji yetmezse robot hareket etmez, enerji harcamaz ve ENERJISIZ olur. Hibrit gövde de aynı kuralları kullanır. Dolu rampaya girilmez; diğer buz dışı zeminlerde kayma son buzda biter.
+
+Zemin sınıfına KaymaBitisYuzeyiMi ve OzelHareketEkMaliyeti eklendi; TeslimRampasi bu sözleşmeleri özelleştirir. Hareket kodunda tür adı veya sembol karşılaştırması yapılmaz. Eklenen 40 test enerji eşiklerini, dört yönü, hibrit gövdeyi ve dolu rampaları sınar. Güncel sonuç: **188 başarılı, 0 başarısız**. Standart üç örnek ve özgün haritanın sonuçları değişmedi.
+
+Dayanak: Abdurrahman Gün’ün “Sıçrayan robot” (9 Kasım 2026) ve “Kızaklı Robot” (15 Kasım 2026) forum yanıtlarının paylaşılan ekran görüntüleri.
+
+## Windows Forms arayüzü
+
+Harita pencere boyutuna göre kare hücre oranını koruyarak ölçeklenir ve ortalanır. Normal pencere/tam ekran geçişinde yerleşim yeniden hesaplanır; çok büyük haritalarda okunabilir minimum hücre boyutu ve kaydırma korunur. Sağdaki pusula N (Kuzey), W (Batı), E (Doğu), S (Güney) yönlerini gösterir. Başlık, düğmeler, zemin açıklamaları ve robot tablosu ortak renk düzenindedir.
+
+Çözümdeki **GezegenPostacilari.Arayuz** projesine sağ tıklayıp **Başlangıç Projesi Olarak Ayarla** seçin ve F5 ile açın. Arayüz standart örnekle başlar.
+
+```powershell
+dotnet run --project WinForms/GezegenPostacilari.Arayuz.csproj
+```
+
+Harita seç ve Komut seç düğmeleriyle TXT dosyalarını seçip Yükle'ye basın. Sonraki komut bütün robotların sıradaki komutunu tamamlar. Otomatik çalıştır komutları zaman aralıklarıyla yürütür; Duraklat durdurur. Baştan başlat son yüklenen dosyaları yeniden okuyarak başlangıca döner. Standart örnek ve Hibrit örnek hazır senaryoları yükler.
+
+Renkli haritada robot numarası ve yön oku gösterilir. Teslim edilen robotlar haritadan kalkar; enerjisiz robotlar kırmızı görünür. Büyük haritalar kaydırılabilir. Alt tabloda bütün robotların durumu, Sonuç metni sekmesinde mevcut sonuç satırları bulunur. Bu sekmenin sonuçları komutlar bitince nihaidir.
+
+Arayüz ana simülasyon projesine başvurur; hareket kurallarını yeniden uygulamaz. AnaForm yükleme ve komut sırasını, HaritaPaneli çizimi yönetir. Zemin renkleri yalnızca sunum içindir. Çalıştırmak için Windows ve .NET 8 Desktop Runtime, derlemek için .NET 8 SDK gerekir. Konsol uygulaması ve 188 otomatik test korunur.
+
+## Teslim belgeleri
+
+Burak Alp Aydoğmuş (26001119) adına dört sayfalık, çift sütunlu IEEE düzeninde rapor hazırlanmıştır. Rapor; özet, giriş, yöntem, UML özeti, tasarım gerekçeleri, özgün gövde/zemin kuralları, deneysel sonuçlar, sonuç ve kaynakçayı içerir. Ayrıntılı UML belgesi iki sayfadır.
+
+- [Dört sayfalık rapor](Belgeler/26001119_GezegenPostacilari_Rapor.pdf)
+- [UML diyagramı](Belgeler/GezegenPostacilari_UML.pdf)
+- [Düzenlenebilir UML kaynağı](Belgeler/GezegenPostacilari_UML.puml)
+- [Raporun düzenlenebilir metni](Belgeler/Rapor_Duzenlenebilir_Metin.md)
+- [Çalıştırma ve teslim yönergesi](Belgeler/Teslim_Kilavuzu.md)
+
+Dersin önceki yıllara ait özel şablonu sağlanmadığı için şablonla birebir biçim eşleşmesi doğrulanmamıştır. Birleşik teslim kuralları paylaşılan forum yanıtlarıyla uyumlu olarak rapora işlenmiştir. E-destek yüklemesi ve sunumdaki özel tohumlu haritalarla resmî karşılaştırma ayrı aşamalardır. Test sayısı bütün olası haritaların doğrulandığı anlamına gelmez.

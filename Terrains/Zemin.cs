@@ -10,6 +10,8 @@ namespace GezegenPostacilari.Terrains
     {
         public abstract char Sembol { get; }
         public virtual bool KaymaYuzeyiMi => false;
+        public virtual bool KaymaBitisYuzeyiMi => false;
+        public virtual int OzelHareketEkMaliyeti => 0;
         public virtual bool SicramaInisineUygunMu => true;
 
         public abstract int EnerjiMaliyeti(RobotGovdesi govde);

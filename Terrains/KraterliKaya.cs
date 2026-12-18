@@ -61,7 +61,7 @@ namespace GezegenPostacilari.Terrains
 
             bool hareketGerceklesti = robot.HareketEt(
                 new Konum(inisX, inisY),
-                EnerjiMaliyetleri.KayaSicrama);
+                checked(EnerjiMaliyetleri.KayaSicrama + inisZemini.OzelHareketEkMaliyeti));
 
             if (!hareketGerceklesti)
             {
